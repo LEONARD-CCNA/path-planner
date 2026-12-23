@@ -1,0 +1,22 @@
+# A made-up project: a booking app for a clinic.
+name: Clinic booking app
+start: 2026-02-02
+status_date: 2026-02-20
+holidays: [2026-04-03, 2026-04-06]
+resources: {developer: 2, designer: 1, tester: 1}
+
+tasks:
+  # estimate is [optimistic, likely, pessimistic] in working days
+  - {id: A, name: Talk to the clinic, estimate: [2, 3, 6], needs: {designer: 1}, budget: 45000, spent: 52000, done: 100}
+  - {id: B, name: Agree the requirements, estimate: [2, 4, 8], after: [A], budget: 60000, spent: 58000, done: 100}
+  - {id: C, name: Design the screens, estimate: [4, 6, 11], after: [B], needs: {designer: 1}, budget: 90000, spent: 61000, done: 60}
+  - {id: D, name: Set up the database, estimate: [2, 3, 5], after: [B], needs: {developer: 1}, budget: 54000, spent: 49000, done: 80}
+  - {id: E, name: Sign-in and accounts, estimate: [3, 5, 9], after: [D], needs: {developer: 1}, budget: 90000}
+  # booking can begin two days after screen design does
+  - {id: F, name: Booking calendar, estimate: [6, 9, 17], after: ["C:SS+2", D], needs: {developer: 2}, budget: 240000}
+  - {id: G, name: Text message reminders, estimate: [2, 4, 7], after: [D], needs: {developer: 1}, budget: 72000}
+  - {id: H, name: Reports for the clinic, estimate: [2, 3, 6], after: [E], needs: {developer: 1}, budget: 54000}
+  - {id: I, name: Test everything, estimate: [4, 6, 12], after: [E, F, G, H], needs: {tester: 1}, budget: 90000}
+  # the guide is finished when testing is
+  - {id: J, name: Write the user guide, estimate: [3, 4, 6], after: ["I:FF", C], needs: {designer: 1}, budget: 48000}
+  - {id: K, name: Train the staff, days: 2, after: [I, J], budget: 36000}
